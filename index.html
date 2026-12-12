@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Games World</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #080808;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        h1 span {
+            color: #ff6b00;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 520px;
+            background-color: #141414;
+            border: 1px solid #2a2a2a;
+            color: #ffffff;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 18px;
+        }
+
+        .search-input:focus {
+            border-color: #ff6b00;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .filter-btn {
+            background-color: #141414;
+            color: #cccccc;
+            border: 1px solid #2a2a2a;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #ff6b00;
+            color: #ffffff;
+            border-color: #ff6b00;
+        }
+
+        .links-list {
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .game-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            background-color: #121212;
+            border: 1px solid #242424;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .game-link:hover {
+            border-color: #ff6b00;
+            background-color: #1a120b;
+            color: #ff6b00;
+        }
+
+        .game-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .game-thumb {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #2e2e2e;
+            flex-shrink: 0;
+        }
+
+        .genre-tag {
+            font-size: 11px;
+            color: #888888;
+            font-weight: 600;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>PC Games <span>Download</span></h1>
+
+    <input type="text" id="searchInput" class="search-input" placeholder="Search game..." onkeyup="filterLinks()">
+
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="setGenre('all', this)">All</button>
+        <button class="filter-btn" onclick="setGenre('action', this)">Action</button>
+        <button class="filter-btn" onclick="setGenre('racing', this)">Racing</button>
+        <button class="filter-btn" onclick="setGenre('open-world', this)">Open World</button>
+    </div>
+
+    <div class="links-list" id="linksList">
+        <a class="game-link" data-genre="open-world action" href="Far Cry 3.html">
+            <div class="game-left">
+                <img class="game-thumb" src="images.jpg" alt="Far Cry 3">
+                <span>Far Cry 3</span>
+            </div>
+            <span class="genre-tag">Open World • Action</span>
+        </a>
+
+        <a class="game-link" data-genre="action" href="Max Payne 1.html">
+            <div class="game-left">
+                <img class="game-thumb" src="iages.jpg" alt="Max Payne 1">
+                <span>Max Payne 1</span>
+            </div>
+            <span class="genre-tag">Action</span>
+        </a>
+
+        <a class="game-link" data-genre="racing" href="Most wanted 2005.html">
+            <div class="game-left">
+                <img class="game-thumb" src="image.jpg" alt="NFS Most Wanted 2005">
+                <span>NFS Most Wanted (2005)</span>
+            </div>
+            <span class="genre-tag">Racing</span>
+        </a>
+
+        <a class="game-link" data-genre="racing open-world" href="Most wanted 2012.html">
+            <div class="game-left">
+                <img class="game-thumb" src="imas.jpg" alt="NFS Most Wanted 2012">
+                <span>NFS Most Wanted (2012)</span>
+            </div>
+            <span class="genre-tag">Racing • Open World</span>
+        </a>
+
+        <a class="game-link" data-genre="open-world action" href="gta san.html">
+            <div class="game-left">
+                <img class="game-thumb" src="img.jpg" alt="GTA San Andreas">
+                <span>GTA San Andreas</span>
+            </div>
+            <span class="genre-tag">Open World • Action</span>
+        </a>
+    </div>
+
+    <script>
+        var currentGenre = 'all';
+
+        function setGenre(genre, btn) {
+            currentGenre = genre;
+            var buttons = document.getElementsByClassName('filter-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].className = 'filter-btn';
+            }
+            btn.className = 'filter-btn active';
+            filterLinks();
+        }
+
+        function filterLinks() {
+            var input = document.getElementById('searchInput').value.toLowerCase();
+            var links = document.getElementsByClassName('game-link');
+
+            for (var i = 0; i < links.length; i++) {
+                var genre = links[i].getAttribute('data-genre');
+                var text = links[i].innerText.toLowerCase();
+
+                var matchGenre = (currentGenre === 'all') || (genre.indexOf(currentGenre) !== -1);
+                var matchSearch = (text.indexOf(input) !== -1);
+
+                links[i].style.display = (matchGenre && matchSearch) ? 'flex' : 'none';
+            }
+        }
+    </script>
+
+</body>
